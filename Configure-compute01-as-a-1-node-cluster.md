@@ -12,7 +12,7 @@ wsrep_node_name=pxc1
 wsrep_node_address=10.10.10.21
 
 wsrep_sst_method=xtrabackup-v2
-wsrep_sst_auth=oamp00:s;yjor^]grbj,
+wsrep_sst_auth=sstuser:passw0rd@state_trf
 
 pxc_strict_mode=ENFORCING
 
