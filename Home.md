@@ -9,7 +9,7 @@ ubuntu@compute02:~$ sudo systemctl stop mysql.service
 ```
 2. Remove the Percona server package:
 ```
-ubuntu@compute02:~$ sudo apt-get remove remove percona-server-client-5.7 \
+ubuntu@compute02:~$ sudo apt-get remove percona-server-client-5.7 \
 percona-server-common-5.7 percona-server-server-5.7
 ```
 3. If you previously had MySQL installed on the server, there might be an AppArmor profile which will prevent Percona XtraDB Cluster nodes from communicating with each other. The best solution is to remove the apparmor package entirely:
