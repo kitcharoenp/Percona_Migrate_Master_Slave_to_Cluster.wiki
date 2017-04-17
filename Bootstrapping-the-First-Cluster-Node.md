@@ -1,9 +1,35 @@
 for more information read [Bootstrapping the First Node](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/bootstrap.html#bootstrap) from Percona
 
 ### Restarting a bootstrapped node with systemd is weird:
+
+1. start the first node using the following command:
 ```
 ubuntu@compute01:~$ sudo /etc/init.d/mysql bootstrap-pxc
 ```
+
+2. Find out MySQL Is Running Or Not.
+```
+ubuntu@compute01:~$ sudo systemctl status mysql.service
+[sudo] password for ubuntu: 
+● mysql.service - LSB: Start and stop the mysql (Percona XtraDB Cluster) daemon
+   Loaded: loaded (/etc/init.d/mysql; bad; vendor preset: enabled)
+   Active: failed (Result: exit-code) since Mon 2017-04-17 07:08:31 ICT; 6h ago
+     Docs: man:systemd-sysv-generator(8)
+  Process: 31694 ExecStop=/etc/init.d/mysql stop (code=exited, status=0/SUCCESS)
+  Process: 29791 ExecStart=/etc/init.d/mysql start (code=exited, status=1/FAILURE)
+
+```
+service loaded failed (but we cloud connect mysql server)
+
+3. Connecting to the MySQL Server
+```
+ubuntu@compute01:~$ mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 4998
+Server version: 5.7.17-11-57 Percona XtraDB Cluster (GPL), Release rel11, Revision e2a7fdd, WSREP version 27.20, wsrep_27.20
+```
+
 
 ### Identify the cluster has been initialized:
 
