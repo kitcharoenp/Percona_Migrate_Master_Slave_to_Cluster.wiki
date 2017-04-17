@@ -1,14 +1,11 @@
 for more information read [Bootstrapping the First Node](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/bootstrap.html#bootstrap) from Percona
 
-### Create a user for [State Snapshot Transfer](https://www.percona.com/doc/percona-xtradb-cluster/5.7/manual/state_snapshot_transfer.html) and provide necessary privileges for it
+### Restarting a bootstrapped node with systemd is weird:
 ```
-mysql@pxc1> CREATE USER 'sstuser'@'localhost' IDENTIFIED BY 'passw0rd@state_trf';
-mysql@pxc1> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
-  'sstuser'@'localhost';
-mysql@pxc1> FLUSH PRIVILEGES;
+ubuntu@compute01:~$ sudo /etc/init.d/mysql bootstrap-pxc
 ```
 
-To make sure that the cluster has been initialized, run the following:
+## To make sure that the cluster has been initialized, run the following:
 
 ```
 mysql> show status like 'wsrep%';
@@ -32,7 +29,7 @@ mysql> show status like 'wsrep%';
 60 rows in set (0.01 sec)
 ```
 
-Are cluster replication events being generated?
+### Are cluster replication events being generated?
 ```
 mysql> show slave status \G
 *************************** 1. row ***************************
@@ -46,44 +43,4 @@ mysql> show slave status \G
         Relay_Master_Log_File: 0.000769
              Slave_IO_Running: No
             Slave_SQL_Running: No
-```
-
-Stop the mysql service:
-```
-ubuntu@compute01:~$ sudo systemctl stop mysql.service
-```
-
-Allow incoming standard MySQL replication events be replicated to throughout the cluster 
-Add `log-slave-updates` to compute01's my.cnf
-```
-#
-server-id             = 21
-#
-# Allow incoming standard MySQL replication events be replicated 
-# to throughout the cluster
-log_slave_updates
-#
-#
-```
-
-Restarting a bootstrapped node with systemd is weird:
-```
-ubuntu@compute01:~$ sudo /etc/init.d/mysql bootstrap-pxc
-```
-
-Check cluster replication events being generated
-```
-mysql> show slave status \G
-*************************** 1. row ***************************
-               Slave_IO_State: Waiting for master to send event
-                  Master_Host: 172.20.20.201
-                  Master_Port: 3306
-                Connect_Retry: 60
-              Master_Log_File: 0.000769
-          Read_Master_Log_Pos: 25707454
-               Relay_Log_File: compute01-relay-bin.000011
-                Relay_Log_Pos: 177824
-        Relay_Master_Log_File: 0.000769
-             Slave_IO_Running: Yes
-            Slave_SQL_Running: Yes
 ```
