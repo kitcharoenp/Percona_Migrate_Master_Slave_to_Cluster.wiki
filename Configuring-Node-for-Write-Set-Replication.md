@@ -1,7 +1,7 @@
 read this for more information about [Configuring Nodes for Write-Set Replication](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/install/apt.html#apt)
 
 ### Crate a SST user and privileges on **Master**
-Create a user for [State Snapshot Transfer](https://www.percona.com/doc/percona-xtradb-cluster/5.7/manual/state_snapshot_transfer.html) and provide necessary privileges for it
+1. Create a user for [State Snapshot Transfer](https://www.percona.com/doc/percona-xtradb-cluster/5.7/manual/state_snapshot_transfer.html) and provide necessary privileges for it
 ```
 mysql@master> CREATE USER 'sstuser'@'localhost' IDENTIFIED BY 'passw0rd@state_trf';
 mysql@master> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
@@ -9,14 +9,29 @@ mysql@master> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
 mysql@master> FLUSH PRIVILEGES;
 ```
 
+2. Identify replication slave lag
+
+
+### Configuring Slave Node for Write-Set Replication.
 1. Stop the mysql service:
 ```
-ubuntu@compute02:~$ sudo systemctl stop mysql.service 
+ubuntu@compute01:~$ sudo systemctl stop mysql.service 
 ```
 
 2. Add the following configuration variables to /etc/mysql/my.cnf on the first slave node:
 
 ```
+[mysqld]
+#
+server-id             = 21
+#
+# Allow incoming standard MySQL replication events be replicated 
+# to throughout the cluster
+log_slave_updates
+#
+# 
+# Configuring Nodes for Write-Set Replication
+#
 wsrep_provider=/usr/lib/libgalera_smm.so
 
 wsrep_cluster_name=pxc-cluster
@@ -33,4 +48,6 @@ pxc_strict_mode=ENFORCING
 binlog_format=ROW
 default_storage_engine=InnoDB
 innodb_autoinc_lock_mode=2
+innodb_locks_unsafe_for_binlog  = ON
+
 ```
