@@ -2,18 +2,16 @@ full instruction red [this](https://github.com/percona/xtradb-cluster-tutorial/b
 
 * Checking mysql error log on bootstraped node (pxc1)
 ```
-ubuntu@compute01:~$ sudo tail /var/log/mysql/error.log 
-WSREP_SST: [INFO] Total time on donor: 0 seconds (20170417 14:24:14.774)
-WSREP_SST: [INFO] Cleaning up temporary directories (20170417 14:24:14.780)
+ubuntu@pxc1:~$ sudo tail /var/log/mysql/error.log 
+...
 2017-04-17T07:24:14.785651Z 0 [Note] WSREP: 1.0 (pxc1): State transfer to 0.0 (pxc2) complete.
 2017-04-17T07:24:14.785685Z 0 [Note] WSREP: Shifting DONOR/DESYNCED -> JOINED (TO: 470017)
-2017-04-17T07:24:14.801583Z 0 [Note] WSREP: Member 1.0 (pxc1) synced with group.
+...
 2017-04-17T07:24:14.801608Z 0 [Note] WSREP: Shifting JOINED -> SYNCED (TO: 470017)
 2017-04-17T07:24:14.801678Z 2 [Note] WSREP: Synchronized with group, ready for connections
-2017-04-17T07:24:14.801721Z 2 [Note] WSREP: wsrep_notify_cmd is not defined, skipping notification.
+...
 2017-04-17T07:27:13.530899Z 0 [Note] WSREP: 0.0 (pxc2): State transfer from 1.0 (pxc1) complete.
 2017-04-17T07:27:14.293399Z 0 [Note] WSREP: Member 0.0 (pxc2) synced with group.
-
 ``` 
 
 * Checking cluster status on bootstraped node (pxc1) 
