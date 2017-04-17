@@ -1,5 +1,3 @@
-# Update One Slave to Percona XtraDB Cluster (PXC)
-
 
 ## Remove Percona Server:
 1. Stop the mysql service:
