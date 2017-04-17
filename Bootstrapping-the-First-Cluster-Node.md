@@ -8,7 +8,7 @@ ubuntu@compute01:~$ sudo /etc/init.d/mysql bootstrap-pxc
 ### Identify the cluster has been initialized:
 
 ```
-mysql> show status like 'wsrep%';
+mysql@compute01> show status like 'wsrep%';
 +------------------------------+--------------------------------------+
 | Variable_name                | Value                                |
 +------------------------------+--------------------------------------+
@@ -31,7 +31,7 @@ mysql> show status like 'wsrep%';
 
 ### Are cluster replication events being generated?
 ```
-mysql> show slave status \G
+mysql@compute01> show slave status \G
 *************************** 1. row ***************************
                Slave_IO_State: 
                   ...        : ...
