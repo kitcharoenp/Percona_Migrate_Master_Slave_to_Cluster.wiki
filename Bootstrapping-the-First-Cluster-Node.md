@@ -5,7 +5,7 @@ for more information read [Bootstrapping the First Node](https://www.percona.com
 ubuntu@compute01:~$ sudo /etc/init.d/mysql bootstrap-pxc
 ```
 
-## To make sure that the cluster has been initialized, run the following:
+### Identify the cluster has been initialized:
 
 ```
 mysql> show status like 'wsrep%';
