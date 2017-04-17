@@ -2,27 +2,27 @@
 ## Remove Percona Server:
 1. Stop the mysql service:
 ```
-ubuntu@compute02:~$ sudo systemctl stop mysql.service 
+ubuntu@compute01:~$ sudo systemctl stop mysql.service 
 ```
 2. Remove the Percona server package:
 ```
-ubuntu@compute02:~$ sudo apt-get remove percona-server-client-5.7 \
+ubuntu@compute01:~$ sudo apt-get remove percona-server-client-5.7 \
 percona-server-common-5.7 percona-server-server-5.7
 ```
 3. If you previously had MySQL installed on the server, there might be an AppArmor profile which will prevent Percona XtraDB Cluster nodes from communicating with each other. The best solution is to remove the apparmor package entirely:
 ```
-ubuntu@compute02:~$ sudo apt-get remove apparmor
+ubuntu@compute01:~$ sudo apt-get remove apparmor
 ```
 
 ## Install the Percona XtraDB Cluster server package:
 1. Install the Percona XtraDB Cluster server
 ```
-ubuntu@compute02:~$ sudo apt-get install percona-xtradb-cluster-57
+ubuntu@compute01:~$ sudo apt-get install percona-xtradb-cluster-57
 ```
 
 2. Start the mysql service:
 ```
-ubuntu@compute02:~$ sudo systemctl start mysql
+ubuntu@compute01:~$ sudo systemctl start mysql
 Failed to start mysql.service: Unit mysql.service is masked.
 ubuntu@compute02:~$ sudo systemctl unmask mysql.service 
 Removed symlink /etc/systemd/system/mysql.service.
@@ -35,7 +35,7 @@ ubuntu@compute02:~$ sudo systemctl status mysql
 
 3. Verify the slave still works properly:
 ```
-ubuntu@compute02:/etc/mysql$ mysql -u root -p 
+ubuntu@compute01:/etc/mysql$ mysql -u root -p 
 Enter password:
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 6
