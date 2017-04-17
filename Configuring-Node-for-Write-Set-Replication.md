@@ -9,8 +9,29 @@ mysql@master> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
 mysql@master> FLUSH PRIVILEGES;
 ```
 
-2. Identify replication slave lag
+2. Identify replication slave lag that seconds_behind_master value is 0
+```
+mysql> show slave status \G
+*************************** 1. row ***************************
+               Slave_IO_State: 
+                  ...        : ...
+                  Master_Port: 3306
+              Master_Log_File: 0.000769
+          Read_Master_Log_Pos: 25529942
+               Relay_Log_File: compute01-relay-bin.000008
+                Relay_Log_Pos: 40583
+        Relay_Master_Log_File: 0.000769
+             Slave_IO_Running: No
+            Slave_SQL_Running: No
+                  ...        : ...
+        Seconds_Behind_Master: 0
+                  ...        : ...
+```
 
+3. Identify sstuser on master replication to slave
+```
+mysql> SHOW GRANTS for 'sstuser'@'localhost';
+```
 
 ### Configuring Slave Node for Write-Set Replication.
 1. Stop the mysql service:
