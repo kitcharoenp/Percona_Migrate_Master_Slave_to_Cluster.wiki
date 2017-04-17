@@ -28,10 +28,6 @@ mysql> show slave status \G
                   ...        : ...
 ```
 
-3. Identify sstuser on master replication to slave
-```
-mysql> SHOW GRANTS for 'sstuser'@'localhost';
-```
 
 ### Configuring Slave Node for Write-Set Replication.
 1. Stop the mysql service:
