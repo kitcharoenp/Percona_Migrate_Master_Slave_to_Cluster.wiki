@@ -1,6 +1,6 @@
 read this for more information about [Configuring Nodes for Write-Set Replication](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/install/apt.html#apt)
 
-### Crate a SST user and privileges on **Master** and **Slave**
+### Crate a SST user and provide privileges on **Master**
 [They are set at a system level and only apply to system users](https://www.percona.com/doc/percona-xtrabackup/2.4/using_xtrabackup/privileges.html)
 1. Create a user for [State Snapshot Transfer](https://www.percona.com/doc/percona-xtradb-cluster/5.7/manual/state_snapshot_transfer.html) on master and provide necessary privileges for it
 ```
@@ -10,15 +10,7 @@ mysql@master> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
 mysql@master> FLUSH PRIVILEGES;
 ```
 
-2. Create a user for SST on slave and provide necessary privileges for it
-```
-mysql@compute01> CREATE USER 'sstuser'@'localhost' IDENTIFIED BY 'passw0rd@state_trf';
-mysql@compute01> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
-  'sstuser'@'localhost';
-mysql@compute01> FLUSH PRIVILEGES;
-```
-
-3. Identify replication slave lag that seconds_behind_master value is 0
+2. Identify replication slave lag that seconds_behind_master value is 0
 ```
 mysql@compute01> show slave status \G
 *************************** 1. row ***************************
