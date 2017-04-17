@@ -1,6 +1,11 @@
-# [Configuring Nodes for Write-Set Replication](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/install/apt.html#apt)
+read this for more information about [Configuring Nodes for Write-Set Replication](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/install/apt.html#apt)
 
-Add the following configuration variables to /etc/mysql/my.cnf on the first slave node:
+1. Stop the mysql service:
+```
+ubuntu@compute02:~$ sudo systemctl stop mysql.service 
+```
+
+2. Add the following configuration variables to /etc/mysql/my.cnf on the first slave node:
 
 ```
 wsrep_provider=/usr/lib/libgalera_smm.so
