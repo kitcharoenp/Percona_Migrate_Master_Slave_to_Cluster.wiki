@@ -1,6 +1,6 @@
-# Bootstrapping the First Node
 for more information read [Bootstrapping the First Node](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/bootstrap.html#bootstrap) from Percona
 
+### Create a user for [State Snapshot Transfer](https://www.percona.com/doc/percona-xtradb-cluster/5.7/manual/state_snapshot_transfer.html) and provide necessary privileges for it
 ```
 mysql@pxc1> CREATE USER 'sstuser'@'localhost' IDENTIFIED BY 'passw0rd@state_trf';
 mysql@pxc1> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
