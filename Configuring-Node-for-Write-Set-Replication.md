@@ -1,6 +1,6 @@
 # [Configuring Nodes for Write-Set Replication](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/install/apt.html#apt)
 
-If you are running Debian or Ubuntu, add the following configuration variables to /etc/mysql/my.cnf on the first node:
+Add the following configuration variables to /etc/mysql/my.cnf on the first slave node:
 
 ```
 wsrep_provider=/usr/lib/libgalera_smm.so
