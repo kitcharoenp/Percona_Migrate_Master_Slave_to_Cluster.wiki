@@ -1,5 +1,14 @@
 read this for more information about [Configuring Nodes for Write-Set Replication](https://www.percona.com/doc/percona-xtradb-cluster/LATEST/install/apt.html#apt)
 
+### Crate a SST user and privileges on **Master**
+Create a user for [State Snapshot Transfer](https://www.percona.com/doc/percona-xtradb-cluster/5.7/manual/state_snapshot_transfer.html) and provide necessary privileges for it
+```
+mysql@master> CREATE USER 'sstuser'@'localhost' IDENTIFIED BY 'passw0rd@state_trf';
+mysql@master> GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT ON *.* TO
+  'sstuser'@'localhost';
+mysql@master> FLUSH PRIVILEGES;
+```
+
 1. Stop the mysql service:
 ```
 ubuntu@compute02:~$ sudo systemctl stop mysql.service 
