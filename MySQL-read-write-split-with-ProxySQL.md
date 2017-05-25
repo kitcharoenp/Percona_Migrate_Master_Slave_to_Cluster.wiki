@@ -80,7 +80,17 @@ mysql> SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 mysql> INSERT INTO mysql_servers 
 (hostgroup_id,hostname,port,weight,comment) 
 VALUES 
-(501,'10.10.10.12','3306',1000000000,'READ')
+(501,'10.10.10.12','3306',1000000000,'READ'),
+(501,'10.10.10.22','3306',1000000000,'READ');
+```
+
+### insert MySQL server to  hostgroup 500
+```
+mysql> INSERT INTO mysql_servers 
+(hostgroup_id,hostname,port,weight,comment) 
+VALUES 
+(500,'10.10.10.12','3306',1000000,'WRITE when read_only=ON'),
+(500,'10.10.10.22','3306',1000,'WRITE when read_only=ON');
 ```
 
 ### load MYSQL SERVERS to runtime:
