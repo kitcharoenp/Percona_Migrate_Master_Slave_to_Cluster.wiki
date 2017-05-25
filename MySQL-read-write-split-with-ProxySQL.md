@@ -66,3 +66,16 @@ VALUES
 mysql> LOAD MYSQL QUERY RULES TO RUNTIME;
 mysql> SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 ```
+
+```
+mysql> INSERT INTO mysql_servers 
+(hostgroup_id,hostname,port,weight,comment) 
+VALUES 
+(501,'10.10.10.12','3306',1000000000,'READ')
+```
+
+### Finally, load every to runtime:
+```
+mysql> LOAD MYSQL SERVERS TO RUNTIME;
+mysql> SAVE MYSQL SERVERS TO DISK; # if you want this change to be permanent
+```
