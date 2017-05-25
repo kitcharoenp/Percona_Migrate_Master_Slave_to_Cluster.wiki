@@ -45,3 +45,11 @@ mysql> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count
 +--------------------+--------------------------+------------+-------------+----------+--------+
 5 rows in set (0.05 sec)
 ```
+
+```
+mysql> INSERT INTO mysql_query_rules 
+(rule_id, active, username, schemaname, digest, destination_hostgroup, apply, comment) 
+VALUES 
+(101, 1, 'zurmo', 'zurmo', '0x98E2861B0C28793F', 500, 1, 'select get_securableitem'), 
+(102, 1, 'zurmo', 'zurmo', '0xCD135403E429330F', 501, 1, 'SELECT * FROM `customfie');
+```
