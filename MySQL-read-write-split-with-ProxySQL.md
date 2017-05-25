@@ -53,3 +53,16 @@ VALUES
 (101, 1, 'zurmo', 'zurmo', '0x98E2861B0C28793F', 500, 1, 'select get_securableitem'), 
 (102, 1, 'zurmo', 'zurmo', '0xCD135403E429330F', 501, 1, 'SELECT * FROM `customfie');
 ```
+
+```
+mysql> INSERT INTO mysql_query_rules 
+(rule_id, active, username, schemaname, digest, destination_hostgroup, apply, comment) 
+VALUES 
+(101, 1, 'zurmo', 'zurmo', '0x77845D920877E661', 501, 1, 'SELECT * FROM `basecusto')
+```
+
+### Finally, load every to runtime:
+```
+mysql> LOAD MYSQL QUERY RULES TO RUNTIME;
+mysql> SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
+```
