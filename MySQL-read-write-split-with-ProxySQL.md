@@ -1,4 +1,4 @@
-[read more](http://www.proxysql.com/blog/configure-read-write-split)
+[read more](http://www.proxysql.com/blog/configure-read-write-split) from ProxySQL blog
 
 ### Find the top 5 queries based on total execution time:
 ```
@@ -46,7 +46,7 @@ mysql> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count
 5 rows in set (0.05 sec)
 ```
 
-### 
+### All the queries with digest `0x98E2861B0C28793F` can go hostgroup 500
 ```
 mysql> INSERT INTO mysql_query_rules 
 (rule_id, active, username, schemaname, digest, destination_hostgroup, apply, comment) 
@@ -54,11 +54,19 @@ VALUES
 (101, 1, 'username', 'schemaname', '0x98E2861B0C28793F', 500, 1, 'select get_securableitem');
 ```
 
+### All the queries with digest `0xCD135403E429330F` can go hostgroup 501
 ```
 mysql> INSERT INTO mysql_query_rules 
 (rule_id, active, username, schemaname, digest, destination_hostgroup, apply, comment) 
 VALUES
-(102, 1, 'username', 'schemaname', '0xCD135403E429330F', 501, 1, 'SELECT * FROM `customfie'), 
+(102, 1, 'username', 'schemaname', '0xCD135403E429330F', 501, 1, 'SELECT * FROM `customfie');
+```
+
+### All the queries with digest `0x77845D920877E661` can go hostgroup 501
+```
+mysql> INSERT INTO mysql_query_rules 
+(rule_id, active, username, schemaname, digest, destination_hostgroup, apply, comment) 
+VALUES
 (103, 1, 'username', 'schemaname', '0x77845D920877E661', 501, 1, 'SELECT * FROM `basecusto');
 ```
 
@@ -67,7 +75,7 @@ VALUES
 mysql> LOAD MYSQL QUERY RULES TO RUNTIME;
 mysql> SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 ```
-
+### insert MySQL server to  hostgroup 501
 ```
 mysql> INSERT INTO mysql_servers 
 (hostgroup_id,hostname,port,weight,comment) 
@@ -75,7 +83,7 @@ VALUES
 (501,'10.10.10.12','3306',1000000000,'READ')
 ```
 
-### Finally, load every to runtime:
+### load MYSQL SERVERS to runtime:
 ```
 mysql> LOAD MYSQL SERVERS TO RUNTIME;
 mysql> SAVE MYSQL SERVERS TO DISK; # if you want this change to be permanent
